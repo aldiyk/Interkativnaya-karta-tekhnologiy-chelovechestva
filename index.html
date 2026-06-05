@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Интерактивная карта технологий человечества</title>
+    <link rel="stylesheet" href="styles.css?v=2026-06-02-edu-redesign">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">База 0.1</p>
+          <h1>Интерактивная карта технологий человечества</h1>
+          <nav class="topnav" aria-label="Разделы проекта">
+            <a href="#mapSection">Карта</a>
+            <a href="#whySection">Зачем это существует?</a>
+            <a href="#pathsSection">Learning paths</a>
+            <a href="#modelSection">Модель знаний</a>
+          </nav>
+        </div>
+        <div class="topbar__tools">
+          <label class="search">
+            <span>Поиск</span>
+            <input id="searchInput" type="search" placeholder="Огонь, печать, интернет..." autocomplete="off">
+          </label>
+          <div class="zoom-tools" aria-label="Масштаб карты">
+            <button id="zoomOut" type="button" aria-label="Уменьшить масштаб">-</button>
+            <button id="zoomReset" type="button" aria-label="Сбросить масштаб">1:1</button>
+            <button id="zoomIn" type="button" aria-label="Увеличить масштаб">+</button>
+          </div>
+        </div>
+      </header>
+      
+      <main id="mapSection" class="workspace">
+        <aside class="side-panel" aria-label="Фильтры и выбранный узел">
+          <section class="panel-section">
+            <div class="section-title">
+              <h2>Плотность</h2>
+            </div>
+            <div class="segmented" id="detailMode" aria-label="Режим плотности карты">
+              <button type="button" data-mode="overview" aria-pressed="true">Обзор</button>
+              <button type="button" data-mode="deep" aria-pressed="false">Исследование</button>
+            </div>
+            <div class="section-subtitle">Размер карты</div>
+            <div class="segmented segmented--three" id="mapSize" aria-label="Размер карты">
+              <button type="button" data-size="compact" aria-pressed="true">Компакт</button>
+              <button type="button" data-size="standard" aria-pressed="false">Стандарт</button>
+              <button type="button" data-size="focus" aria-pressed="false">Фокус</button>
+            </div>
+            <label class="toggle-row">
+              <input id="showMinorNodes" type="checkbox" checked>
+              <span>Малые события</span>
+            </label>
+            <label class="toggle-row">
+              <input id="showNodeLabels" type="checkbox">
+              <span>Постоянные подписи</span>
+            </label>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <h2>Домены</h2>
+              <button id="resetFilters" type="button">Сброс</button>
+            </div>
+            <div id="categoryFilters" class="filter-grid"></div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">
+              <h2>Период</h2>
+              <span id="yearLabel"></span>
+            </div>
+            <input id="yearRange" class="range" type="range" min="-2600000" max="2026" step="1" value="2026">
+            <div class="range-captions">
+              <span>2,6 млн до н. э.</span>
+              <span>сегодня</span>
+            </div>
+          </section>
+
+          <section class="panel-section stats" aria-label="Сводка">
+            <div>
+              <strong id="visibleCount">0</strong>
+              <span>видимых узлов</span>
+            </div>
+            <div>
+              <strong id="edgeCount">0</strong>
+              <span>связей</span>
+            </div>
+          </section>
+
+          <section id="details" class="details" aria-live="polite"></section>
+        </aside>
+
+        <section class="map-stage" aria-label="Карта технологий">
+          <div class="map-frame">
+            <svg id="techMap" role="img" aria-labelledby="mapTitle mapDesc" viewBox="0 0 1560 900">
+              <title id="mapTitle">Карта технологических связей</title>
+              <desc id="mapDesc">Интерактивная схема с технологическими узлами, доменами и зависимостями.</desc>
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L0,6 L8,3 z"></path>
+                </marker>
+              </defs>
+              <g id="viewport">
+                <g id="erasLayer"></g>
+                <g id="linksLayer"></g>
+                <g id="nodesLayer"></g>
+              </g>
+            </svg>
+          </div>
+        </section>
+      </main>
+
+      <section id="whySection" class="info-page">
+        <div class="info-page__inner">
+          <div class="section-hero">
+            <p class="eyebrow">Смысл проекта</p>
+            <h2>Зачем это существует?</h2>
+            <p>Карта превращает историю технологий в систему причин и последствий: какие открытия стали платформами, какие ускорили развитие цивилизации и почему современные идеи невозможны без длинной цепочки предыдущих решений.</p>
+          </div>
+          <div class="mission-grid">
+            <article class="mission-card mission-card--wide">
+              <span class="mission-icon mission-icon--network" aria-hidden="true"></span>
+              <h3>Миссия проекта</h3>
+              <p>Помочь видеть не набор дат, а живую архитектуру человеческих возможностей. Каждый узел показывает, как знание становится инструментом, а инструмент открывает следующий уровень культуры, науки и производства.</p>
+            </article>
+            <article class="mission-card">
+              <span class="mission-icon mission-icon--layers" aria-hidden="true"></span>
+              <h3>Показать накопление</h3>
+              <p>Технологии редко появляются из пустоты. Карта показывает, как материалы, энергия, информация, медицина, транспорт и институты постепенно складываются в общий слой человеческих возможностей.</p>
+            </article>
+            <article class="mission-card">
+              <span class="mission-icon mission-icon--links" aria-hidden="true"></span>
+              <h3>Видеть зависимости</h3>
+              <p>Огонь ведет к металлургии, письмо к науке и бюрократии, электричество к вычислениям, интернет к современному ИИ. Такой взгляд помогает видеть не даты, а причинные цепочки.</p>
+            </article>
+            <article class="mission-card">
+              <span class="mission-icon mission-icon--route" aria-hidden="true"></span>
+              <h3>Учиться маршрутами</h3>
+              <p>Карту можно читать как учебник: выбрать путь, пройти узлы по порядку и понять, какие открытия открывали следующие уровни цивилизации.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pathsSection" class="info-page">
+        <div class="info-page__inner">
+          <div class="section-hero">
+            <p class="eyebrow">Learning Paths</p>
+            <h2>Маршруты изучения</h2>
+            <p>Каждый маршрут собирает цепочку технологий в понятную дорожную карту: от базового принципа к современным системам. Нажатие на узел переносит к соответствующему событию на карте.</p>
+          </div>
+          <div class="path-grid">
+            <article class="learning-path">
+              <span class="path-index">01</span>
+              <h3>От огня к электронике</h3>
+              <p>Как управление энергией превратилось в индустрию, сети и вычисления.</p>
+              <div class="path-chain">
+                <button data-node="fire" type="button">Огонь</button>
+                <button data-node="bronze" type="button">Бронза</button>
+                <button data-node="steam" type="button">Пар</button>
+                <button data-node="electric-grid" type="button">Электросеть</button>
+                <button data-node="transistor" type="button">Транзистор</button>
+              </div>
+            </article>
+            <article class="learning-path">
+              <span class="path-index">02</span>
+              <h3>От речи к искусственному интеллекту</h3>
+              <p>Информационная линия: символы, письмо, печать, компьютеры, сеть и модели.</p>
+              <div class="path-chain">
+                <button data-node="language" type="button">Речь</button>
+                <button data-node="writing" type="button">Письмо</button>
+                <button data-node="printing" type="button">Печать</button>
+                <button data-node="computer" type="button">Компьютер</button>
+                <button data-node="internet" type="button">Интернет</button>
+                <button data-node="ai" type="button">ИИ</button>
+              </div>
+            </article>
+            <article class="learning-path">
+              <span class="path-index">03</span>
+              <h3>От земледелия к биотехнологиям</h3>
+              <p>Как управление живыми системами привело к медицине, генетике и редактированию генома.</p>
+              <div class="path-chain">
+                <button data-node="agriculture" type="button">Земледелие</button>
+                <button data-node="fermentation" type="button">Ферментация</button>
+                <button data-node="vaccination" type="button">Вакцинация</button>
+                <button data-node="dna" type="button">ДНК</button>
+                <button data-node="crispr" type="button">CRISPR</button>
+              </div>
+            </article>
+          </div>
+          <div class="learning-lanes" aria-label="Переходы между дисциплинами">
+            <div><strong>Фундамент</strong><span>материалы, энергия, язык</span></div>
+            <div><strong>Инструменты</strong><span>письмо, измерение, производство</span></div>
+            <div><strong>Системы</strong><span>сети, медицина, вычисления</span></div>
+            <div><strong>Ускорители</strong><span>интернет, биотехнологии, ИИ</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modelSection" class="info-page">
+        <div class="info-page__inner">
+          <div class="section-hero">
+            <p class="eyebrow">Модель знаний</p>
+            <h2>Модель накопления человеческих знаний</h2>
+            <p>Проект рассматривает технологии как граф: узлы фиксируют достижения, связи показывают зависимости, а домены помогают увидеть мосты между разными типами знания.</p>
+          </div>
+          <div class="knowledge-layout">
+            <div class="knowledge-diagram" aria-label="Схема структуры знаний">
+              <div class="knowledge-node knowledge-node--core">Базовые платформы</div>
+              <div class="knowledge-node">Технологические каскады</div>
+              <div class="knowledge-node">Домены-мосты</div>
+              <div class="knowledge-node">Ускорители эпох</div>
+            </div>
+            <div class="concept-grid">
+              <article>
+                <h3>Платформы</h3>
+                <p>Огонь, письмо, электричество и компьютер работают как основания: на них строятся целые ветви последующих технологий.</p>
+              </article>
+              <article>
+                <h3>Каскады</h3>
+                <p>Одна технология запускает серию последствий: печать усиливает науку, наука ускоряет индустрию, вычисления связывают почти все домены.</p>
+              </article>
+              <article>
+                <h3>Мосты</h3>
+                <p>Некоторые узлы соединяют дисциплины: материалы влияют на транспорт, информация на общество, биология на медицину и вычисления.</p>
+              </article>
+              <article>
+                <h3>Системное мышление</h3>
+                <p>Карта помогает задавать вопрос не только «когда это появилось», но и «что сделало это возможным».</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js?v=2026-06-02-edu-redesign"></script>
+  </body>
+</html>

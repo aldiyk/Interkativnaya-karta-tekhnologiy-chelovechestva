@@ -1,0 +1,1308 @@
+:root {
+  --bg: #f3f6fa;
+  --panel: #ffffff;
+  --panel-soft: #eef3f8;
+  --ink: #101820;
+  --muted: #667586;
+  --line: #d8e1ea;
+  --focus: #255fd8;
+  --focus-soft: #e8f0ff;
+  --map-shell: #e7edf4;
+  --shadow: 0 14px 38px rgba(18, 32, 48, 0.12);
+  --shadow-soft: 0 10px 28px rgba(18, 32, 48, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, #f9fbfd 0%, var(--bg) 42%, #eef3f7 100%);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  min-height: 88px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(198, 210, 224, 0.78);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #486078;
+  font-size: 13px;
+  font-weight: 720;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 760;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+.topnav {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topnav a {
+  border: 1px solid #d7e0ea;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  background: #fbfdff;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.topnav a:hover {
+  color: var(--ink);
+  border-color: #9eb0c3;
+  background: var(--panel-soft);
+}
+
+.search {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search input {
+  width: min(360px, 34vw);
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: var(--panel);
+  outline: none;
+}
+
+.search input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(29, 95, 209, 0.14);
+}
+
+.zoom-tools {
+  height: 40px;
+  display: inline-grid;
+  grid-template-columns: 40px 54px 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.zoom-tools button {
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.zoom-tools button:last-child {
+  border-right: 0;
+}
+
+.zoom-tools button:hover {
+  background: var(--panel-soft);
+}
+
+.workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.side-panel {
+  min-height: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-right: 1px solid var(--line);
+  background: #fbfcfd;
+  overflow: auto;
+}
+
+.panel-section,
+.details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 4px 14px rgba(20, 36, 52, 0.04);
+}
+
+.panel-section {
+  padding: 14px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  margin: 12px 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.section-title button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--muted);
+  background: #ffffff;
+}
+
+.section-title button:hover {
+  color: var(--ink);
+  background: var(--panel-soft);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.segmented button {
+  min-height: 36px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--focus);
+  font-weight: 700;
+}
+
+.segmented--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.toggle-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #344253;
+  font-size: 13px;
+}
+
+.toggle-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--focus);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.filter-button {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px;
+  color: var(--ink);
+  background: #ffffff;
+  font-size: 13px;
+  text-align: left;
+}
+
+.filter-button[aria-pressed="true"] {
+  border-color: currentColor;
+  background: #f6f9ff;
+}
+
+.filter-button span:first-child {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.filter-button span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--focus);
+}
+
+.range-captions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#yearLabel {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stats div {
+  min-height: 58px;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--panel-soft);
+  padding: 10px;
+}
+
+.stats strong {
+  font-size: 22px;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.details {
+  padding: 16px;
+}
+
+.details__empty {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.details h3 {
+  margin: 0 0 7px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.details__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.date-badge,
+.kind-badge {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.kind-badge {
+  background: #f5f7f9;
+}
+
+.details p {
+  margin: 0 0 12px;
+  color: #293746;
+  line-height: 1.48;
+}
+
+.details h4 {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.details ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #293746;
+  line-height: 1.45;
+}
+
+.map-stage {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 18px 24px;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  background:
+    linear-gradient(180deg, #eef3f8 0%, var(--map-shell) 100%);
+}
+
+.info-page {
+  padding: clamp(30px, 5vw, 70px) 24px;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
+}
+
+.info-page:nth-of-type(even) {
+  background: #f2f6fa;
+}
+
+.info-page__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.section-hero {
+  max-width: 780px;
+  display: grid;
+  gap: 10px;
+}
+
+.info-page h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.section-hero p:last-child {
+  margin: 0;
+  color: #435467;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.62;
+}
+
+.mission-grid,
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mission-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mission-card,
+.learning-path,
+.concept-grid article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.mission-card--wide {
+  grid-column: span 2;
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f4f8fc 100%);
+}
+
+.mission-card h3,
+.learning-path h3,
+.concept-grid h3 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.mission-card p,
+.learning-path p,
+.concept-grid p {
+  margin: 0;
+  color: #344253;
+  line-height: 1.5;
+}
+
+.mission-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #cdd9e6;
+  border-radius: 8px;
+  background: #f6f9fc;
+  position: relative;
+}
+
+.mission-icon::before,
+.mission-icon::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+}
+
+.mission-icon--network::before {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--focus);
+}
+
+.mission-icon--network::after {
+  width: 6px;
+  height: 6px;
+  background: #2f8b57;
+  box-shadow: -12px 8px 0 #d18b00, 12px 8px 0 #d64b3a;
+}
+
+.mission-icon--layers::before {
+  width: 18px;
+  height: 12px;
+  border: 2px solid #7357c8;
+  transform: skewY(-12deg);
+}
+
+.mission-icon--links::before {
+  width: 20px;
+  height: 2px;
+  background: var(--focus);
+  transform: rotate(-28deg);
+}
+
+.mission-icon--links::after {
+  width: 7px;
+  height: 7px;
+  background: #d18b00;
+  box-shadow: 16px -8px 0 #2f8b57;
+}
+
+.mission-icon--route::before {
+  width: 20px;
+  height: 20px;
+  border: 2px dashed #2f68b7;
+}
+
+.mission-icon--route::after {
+  width: 7px;
+  height: 7px;
+  background: #d64b3a;
+}
+
+.learning-path {
+  position: relative;
+  overflow: hidden;
+}
+
+.learning-path::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #d18b00, #2f68b7, #2f8b57);
+}
+
+.path-index {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #7d8a99;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.path-chain {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+  position: relative;
+}
+
+.path-chain::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: #d5dfe9;
+}
+
+.path-chain button {
+  min-height: 34px;
+  width: max-content;
+  max-width: 100%;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px 7px 28px;
+  color: var(--ink);
+  background: #ffffff;
+  font-size: 12px;
+  text-align: left;
+  will-change: transform;
+  transition: transform 150ms ease, border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.path-chain button::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.path-chain button:hover {
+  border-color: var(--focus);
+  color: var(--focus);
+  background: var(--focus-soft);
+  transform: translateX(3px);
+}
+
+.learning-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.learning-lanes div {
+  min-height: 96px;
+  padding: 16px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  background: #ffffff;
+}
+
+.learning-lanes strong {
+  font-size: 14px;
+}
+
+.learning-lanes span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.knowledge-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.knowledge-diagram {
+  min-height: 360px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, #07131f 0%, #0e2133 100%);
+  color: #eaf6ff;
+  position: relative;
+  overflow: hidden;
+}
+
+.knowledge-diagram::before,
+.knowledge-diagram::after {
+  content: "";
+  position: absolute;
+  background: rgba(141, 184, 224, 0.24);
+}
+
+.knowledge-diagram::before {
+  left: 50%;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+}
+
+.knowledge-diagram::after {
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 1px;
+}
+
+.knowledge-node {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(174, 213, 245, 0.24);
+  border-radius: 8px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d9ecff;
+  font-size: 14px;
+  font-weight: 720;
+  text-align: center;
+  z-index: 1;
+}
+
+.knowledge-node--core {
+  color: #ffffff;
+  background: rgba(37, 95, 216, 0.36);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.map-frame {
+  width: min(86%, 880px);
+  aspect-ratio: 16 / 9;
+  max-height: min(540px, calc(100vh - 170px));
+  min-height: 0;
+  align-self: start;
+  justify-self: center;
+  border: 1px solid #26394d;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #06111d;
+  box-shadow: 0 18px 42px rgba(3, 10, 18, 0.24);
+  contain: layout paint;
+
+  -webkit-user-select: none; /* Для Safari */
+  -moz-user-select: none;    /* Для Firefox */
+  user-select: none;         /* Отключаем выделение текста */
+  cursor: grab;              /* Курсор руки по умолчанию */
+  
+}
+
+.map-frame.map-size-standard {
+  width: min(94%, 1000px);
+}
+
+.map-frame.map-size-focus {
+  width: min(100%, 1180px);
+  max-height: min(660px, calc(100vh - 120px));
+}
+
+.map-frame:active {
+  cursor: grabbing;          /* Курсор сжатой руки при активном взаимодействии */
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  touch-action: none;
+}
+
+#viewport {
+  will-change: transform;
+}
+
+.era-band {
+  fill: rgba(55, 79, 105, 0.22);
+}
+
+.era-band:nth-child(even) {
+  fill: rgba(35, 62, 87, 0.28);
+}
+
+.era-line {
+  stroke: rgba(134, 173, 205, 0.26);
+  stroke-width: 1;
+}
+
+.era-label {
+  fill: #d7eaff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.era-date {
+  fill: #89a8c3;
+  font-size: 11px;
+}
+
+.map-backdrop {
+  fill: #07131f;
+}
+
+.map-grid {
+  stroke: rgba(128, 164, 195, 0.16);
+  stroke-width: 1;
+}
+
+.map-grid-horizontal {
+  stroke-dasharray: 3 10;
+}
+
+.timeline-axis {
+  stroke: rgba(226, 241, 255, 0.92);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 7px rgba(79, 185, 255, 0.42));
+}
+
+.timeline-stem {
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+  opacity: 0.18;
+}
+
+.timeline-tick {
+  stroke-width: 2;
+  opacity: 0.72;
+}
+
+.map-legend {
+  opacity: 0.94;
+}
+
+.legend-label {
+  fill: #dcefff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.link {
+  fill: none;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  opacity: 0.3;
+  filter: drop-shadow(0 0 3px rgba(120, 210, 255, 0.12));
+  transition: opacity 140ms ease, stroke-width 140ms ease;
+}
+
+.link.is-minor-link {
+  stroke-width: 0.95;
+  opacity: 0.1;
+}
+
+.link.is-hidden-link {
+  display: none;
+}
+
+#arrow path {
+  fill: #95a7b8;
+}
+
+.link.is-active {
+  stroke-width: 3.2;
+  opacity: 0.98;
+}
+
+.link.is-minor-link.is-active {
+  stroke-width: 2.3;
+  opacity: 0.88;
+}
+
+.node {
+  cursor: pointer;
+  outline: none;
+}
+
+.node text {
+  pointer-events: none;
+}
+
+.node-halo {
+  opacity: 0.12;
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+.node-ring {
+  opacity: 0.22;
+}
+
+.node-core {
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.28));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 150ms ease, stroke-width 150ms ease, filter 150ms ease;
+}
+
+.node-label {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.node:hover .node-label,
+.node:focus .node-label,
+.node.is-active .node-label,
+.node.is-search-match .node-label,
+.node.show-label .node-label {
+  opacity: 1;
+}
+
+.node:hover .node-core,
+.node:focus .node-core {
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.64));
+  transform: scale(1.08);
+}
+
+.node:hover .node-ring,
+.node:focus .node-ring {
+  opacity: 0.46;
+}
+
+.node:hover .node-halo,
+.node:focus .node-halo {
+  opacity: 0.24;
+}
+
+.node.is-minor .node-core {
+  stroke-width: 1.9;
+}
+
+.node.is-minor .node-ring {
+  opacity: 0.2;
+}
+
+.node-label-bg {
+  fill: rgba(6, 15, 26, 0.92);
+  stroke: rgba(155, 196, 228, 0.36);
+  stroke-width: 1;
+}
+
+.node .node-title {
+  fill: #eaf6ff;
+  font-size: 12.5px;
+  font-weight: 760;
+  paint-order: stroke;
+  stroke: rgba(7, 19, 31, 0.92);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.node .node-year {
+  fill: #8fb8d4;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.node.is-muted {
+  opacity: 0.13;
+}
+
+.node.is-active .node-core {
+  stroke: #f8fbff;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.78));
+}
+
+.node.is-active .node-halo {
+  opacity: 0.28;
+}
+
+.node.is-active .node-label-bg,
+.node.is-search-match .node-label-bg {
+  stroke: rgba(255, 255, 255, 0.74);
+  stroke-width: 1.5;
+}
+
+.node-hit {
+  fill: transparent;
+}
+
+.timeline-image-object {
+  overflow: visible;
+  pointer-events: none;
+  /* Hidden by default — appears only when user deliberately hovers.
+     On mouse-leave: instant hide (no delay, 120ms fade-out) */
+  opacity: 0;
+  transition: opacity 120ms ease 0ms;
+}
+
+/* On hover: 60ms delay so text card renders first, then image blooms in */
+.node:hover .timeline-image-object,
+.node:focus .timeline-image-object {
+  opacity: 1;
+  transition: opacity 140ms ease 60ms;
+}
+
+.timeline-image-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(155, 196, 228, 0.28);
+  border-radius: 7px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
+    repeating-linear-gradient(135deg, rgba(155, 196, 228, 0.16) 0 1px, transparent 1px 8px),
+    rgba(7, 19, 31, 0.9);
+}
+
+.timeline-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.timeline-image[src=""] {
+  opacity: 0;
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar__tools {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex: 1 1 240px;
+  }
+
+  .search input {
+    width: 100%;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    order: 1;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .map-stage {
+    order: -1;
+    padding: 10px;
+  }
+
+  .mission-grid,
+  .path-grid,
+  .learning-lanes,
+  .knowledge-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card--wide {
+    grid-column: auto;
+  }
+
+  .map-frame {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .zoom-tools {
+    width: 100%;
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+
+  .filter-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .knowledge-diagram {
+    min-height: 300px;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .knowledge-diagram::before,
+  .knowledge-diagram::after {
+    display: none;
+  }
+
+  .map-frame,
+  svg {
+    min-height: 420px;
+  }
+}
+
+/* ============================================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================================ */
+
+/*
+  1. Promote the viewport <g> to its own compositor layer.
+     This lets the GPU handle translate/scale WITHOUT rasterizing
+     the entire SVG scene on every frame.
+     
+     SVG elements don't support will-change directly, but wrapping
+     the SVG in a div with will-change: transform + using CSS
+     transform on #viewport via a wrapper is the correct path.
+     For an inline SVG we set it on the <svg> element itself.
+*/
+#techMap {
+  will-change: transform;
+  /* Explicit contain: strict isolates this subtree from layout/paint
+     of the rest of the page, so scrolling the side panel can never
+     trigger a repaint of the map. */
+  contain: strict;
+}
+
+/*
+  2. Isolate the viewport group — the element we actually translate.
+     This creates a stacking context, which combined with the SVG
+     being will-change: transform keeps repaints inside this layer.
+*/
+#viewport {
+  will-change: transform;
+  /* isolation: isolate is SVG-compatible */
+  isolation: isolate;
+}
+
+/*
+  3. MOVEMENT MODE — applied by JS during drag/zoom.
+  
+  During camera movement we suppress:
+    - node-halo  (expensive glow / opacity filter)
+    - node-ring  (extra circle)
+    - node-label (text rasterization — the #1 CPU cost)
+    - link filters / drop-shadow
+    - timeline stems (lots of small lines)
+
+  After movement stops (180 ms), JS removes .is-moving and
+  all effects are restored with a short CSS transition.
+*/
+.map-frame svg.is-moving .node-halo {
+  /* Halo is pure opacity + color — hiding it removes the
+     filter: drop-shadow repaint on every node */
+  opacity: 0 !important;
+  /* Use visibility (not display) so the DOM tree is stable */
+}
+
+.map-frame svg.is-moving .node-ring {
+  opacity: 0 !important;
+}
+
+/* Hide ALL labels during movement — text layout is the biggest
+   rasterization cost. */
+.map-frame svg.is-moving .node-label {
+  opacity: 0 !important;
+}
+
+/* Simplify links: no filter, reduced opacity */
+.map-frame svg.is-moving .link {
+  filter: none !important;
+  opacity: 0.22 !important;
+  stroke-width: 1 !important;
+}
+
+/* Timeline stems are many small strokes — hide for cleaner movement */
+.map-frame svg.is-moving .timeline-stem,
+.map-frame svg.is-moving .timeline-tick {
+  opacity: 0 !important;
+}
+
+/* Fade back in smoothly after movement stops */
+.node-halo,
+.node-ring,
+.node-label,
+.link,
+.timeline-stem,
+.timeline-tick {
+  transition: opacity 140ms ease;
+}
+
+/* Don't transition during movement (instant hide) */
+.map-frame svg.is-moving .node-halo,
+.map-frame svg.is-moving .node-ring,
+.map-frame svg.is-moving .node-label,
+.map-frame svg.is-moving .link,
+.map-frame svg.is-moving .timeline-stem,
+.map-frame svg.is-moving .timeline-tick {
+  transition: none;
+}
+
+/*
+  4. Node core — keep rendered during movement (gives visual anchor).
+     Remove expensive drop-shadow filter during movement.
+*/
+.map-frame svg.is-moving .node-core {
+  filter: none !important;
+}
+
+/*
+  5. Era label text — static, no need to animate. Wrap in its own
+     layer to prevent era re-rasterization during node changes.
+*/
+#erasLayer {
+  will-change: auto; /* Era layer is static, don't promote unnecessarily */
+}
+
+#linksLayer,
+#nodesLayer {
+  will-change: contents; /* Hint browser these change often */
+}
+
+/*
+  6. Improve text rendering quality when static.
+     text-rendering: optimizeSpeed reduces antialiasing computation.
+     During .is-moving switch to speed mode; revert after.
+*/
+.map-frame svg text {
+  text-rendering: optimizeLegibility;
+}
+.map-frame svg.is-moving text {
+  text-rendering: optimizeSpeed;
+}
+
+/*
+  7. Reduce paint area for the map-frame.
+     overflow: hidden is already on .map-frame but ensuring
+     the browser clips aggressively at the container level.
+*/
+.map-frame {
+  /* Already has contain: layout paint in original CSS — good.
+     Adding size makes it fully isolated. */
+  contain: layout paint size;
+  /* Explicit composite layer for the whole map widget */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/*
+  8. Era strip and grid — purely decorative, can skip sub-pixel AA */
+.era-band, .map-grid, .era-line {
+  shape-rendering: crispEdges;
+}
+
+/* Grid lines use crispEdges to avoid sub-pixel AA repaint */
+.map-grid-vertical, .map-grid-horizontal {
+  shape-rendering: crispEdges;
+}
+
+/* ============================================================
+   CARD SCALE ROOT — dynamic zoom-aware label scaling
+   ============================================================
+
+   .card-scale-root wraps the node-label group. Its transform
+   attribute is written every rAF frame by updateCardScales().
+
+   The transform uses an explicit pivot point (ox, oy) computed
+   per-card in getNodeLabelLayout() — always the edge of the card
+   nearest the node dot. Cards therefore grow outward from their
+   anchor, never drifting over the node circle or into the gap
+   between node and label.
+
+   Scale behaviour:
+     CARD_POWER = 0.65
+     0.72× zoom  → cards appear at ~81% screen size
+     1.00× zoom  → cards appear at 100% (baseline)
+     2.10× zoom  → cards appear at ~162% screen size  (hard-capped at 172%)
+
+   Transition:
+   - During active zoom/pan (.is-moving): NO transition — the
+     attribute is updated at rAF rate, transition would cause lag.
+   - After movement settles: 100ms ease-out smooths the snap when
+     renderVisibleOnly() rebuilds the node DOM.
+   ============================================================ */
+.card-scale-root {
+  /* transform-box / transform-origin not needed: pivot is baked
+     directly into the translate…scale…translate transform string */
+  will-change: transform;
+  transition: transform 100ms ease-out;
+}
+
+/* Suppress transition during active camera movement */
+.map-frame svg.is-moving .card-scale-root {
+  transition: none;
+}
